@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pearly Gates USA Registry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday collector's reference: factual, warm, a little Texas swagger
+   IDEA a vintage case-candy hang tag meets a dealer's ledger: burst-finished header, ledger rows below
+   PICTURE a weight strip of every weighed guitar, dots on a Slow Iced Tea burst field
+   COLOUR tobacco-dark ground for the header, burst gradient (korina yellow > amber > faded cherry), white ledger below
+   TYPE Rye for the registry name only, Libre Franklin for everything else
+   LAYOUT name + serial check across the top, full-width weight strip beneath; figures row; ledger; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16100c);--ink:light-dark(#1d140f,#f3e9dd);--mute:light-dark(#6b5a4c,#b8a796);--rule:light-dark(#e7ddd2,#3a2c22);--panel:light-dark(#faf6f1,#211812);--tob:#24150d;--korina:#f0b43c;--amber:#d6801f;--cherry:#8c2318;--acc:light-dark(#8c2318,#f0b43c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--tob);color:#f6ead9;position:relative;overflow:hidden}
+header .burst{position:absolute;inset:0;background:radial-gradient(120% 90% at 78% 110%,#f5c454 0%,#e79b2c 28%,#b24a1c 55%,#5a170f 75%,var(--tob) 92%);opacity:.92}
+header .wrap{position:relative}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+h1{font:400 clamp(34px,5.4vw,58px)/1.02 Rye,Georgia,serif;margin:0 0 12px;letter-spacing:-.01em;text-wrap:balance}
+.lede{max-width:46ch;margin:0;color:#f1dfc6}
+.lede b{color:#fff}
+.check{background:rgba(20,10,6,.72);border:1px solid rgba(240,180,60,.55);border-radius:14px;padding:18px}
+.check h2{font-size:20px;margin:0 0 4px;color:#fff}
+.check p{margin:0 0 12px;font-size:14px;color:#e8d6be}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input,select{font:16px "Libre Franklin",sans-serif;min-height:44px;padding:8px 12px;border-radius:9px;border:1px solid #8a6a4c;background:#fffaf2;color:#1d140f}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--korina);outline-offset:2px}
+#sn{flex:1 1 12em;letter-spacing:.04em}
+button{font:600 16px "Libre Franklin",sans-serif;min-height:44px;padding:8px 18px;border-radius:9px;border:0;background:var(--korina);color:#24150d;cursor:pointer}
+button:hover{background:#ffc95a}
+#res{margin-top:12px;font-size:15px;min-height:1.5em;color:#fff}
+#res .hit{background:rgba(240,180,60,.16);border-left:4px solid var(--korina);padding:10px 12px;border-radius:6px}
+#res .miss{border-left:4px solid #e7a08f;padding:10px 12px;background:rgba(140,35,24,.25);border-radius:6px}
+.strip{margin-top:clamp(22px,3vw,36px)}
+.strip h2{font-size:20px;margin:0 0 2px;color:#fff}
+.strip p{margin:0;font-size:14px;color:#e8d6be}
+.fig{position:relative;min-height:230px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#wfig text{font:13px "Libre Franklin",sans-serif;fill:#f6ead9}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:#f1dfc6;margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:var(--rule);border-bottom:1px solid var(--rule)}
+.figs div{background:var(--bg);padding:16px max(2vw,14px)}
+.figs b{display:block;font-size:clamp(26px,3.4vw,36px);line-height:1.05;font-weight:800;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+h2.sec{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+#dfig{min-height:200px}
+#dfig text{font:13px "Libre Franklin",sans-serif;fill:var(--mute)}
+.bars div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 2.2em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bars s{display:block;height:18px;border-radius:4px;background:var(--acc);text-decoration:none}
+.bars em{font-style:normal;text-align:right;font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.tools input,.tools select{border-color:var(--rule);background:var(--panel);color:var(--ink)}
+.tools #q{flex:1 1 16em}
+.count{color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px;white-space:nowrap;cursor:pointer;user-select:none}
+th[aria-sort]::after{content:" ↕";opacity:.4}
+td{border-bottom:1px solid var(--rule);padding:9px 10px;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.s{font-weight:600;letter-spacing:.03em;white-space:nowrap}
+tr.me td{background:color-mix(in srgb,var(--korina) 14%,transparent)}
+.pill{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;border:1px solid var(--rule);white-space:nowrap}
+.pill.sale{border-color:#3d8a4a;color:light-dark(#2d6b38,#8fd39a)}
+.pill.sold{border-color:var(--cherry);color:light-dark(#8c2318,#f0a090)}
+.raw{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:clamp(18px,3vw,36px)}
+.notes h3{font-size:18px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:1.1em}
+.notes li{margin:4px 0}
+footer{background:var(--tob);color:#e8d6be;font-size:14px}
+footer a{color:var(--korina)}
+footer p{margin:0 0 8px;max-width:80ch}
+.cta{display:inline-block;margin-top:6px;padding:10px 16px;border-radius:9px;border:1px dashed var(--korina);color:#fff}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.stack td:empty{display:none}td.n{text-align:right}}
+@media(prefers-reduced-motion:no-preference){#wfig circle{transition:r .2s}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="burst" aria-hidden="true"></div>
+<div class="wrap">
+<div class="top">
+<div>
+<h1>The Pearly Gates USA Registry</h1>
+<p class="lede">An independent, owner-supported record of the 2026 Gibson USA Billy Gibbons “Pearly Gates” Les Paul Standard in Slow Iced Tea Fade. <b>41 serial numbers documented so far</b>, from dealers in the US, UK, Germany and Japan.</p>
+</div>
+<div class="check" role="search">
+<h2>Is my guitar registered?</h2>
+<p>Type the 9-digit serial from the back of the headstock.</p>
+<form id="cf" class="row">
+<label for="sn" class="sr" style="position:absolute;left:-9999px">Serial number</label>
+<input id="sn" inputmode="numeric" autocomplete="off" placeholder="e.g. 220460132" maxlength="12">
+<button type="submit">Check</button>
+</form>
+<div id="res" aria-live="polite"></div>
+</div>
+</div>
+<div class="strip">
+<h2>Every weighed guitar, lightest to heaviest</h2>
+<p>Each dot is one guitar. Weights as published by the dealer or measured by the owner.</p>
+<div class="fig" id="wbox"><svg id="wfig" role="img" aria-label="Dot strip of guitar weights from about 8.5 to 10.3 pounds"></svg></div>
+<div class="legend" id="leg"></div>
+</div>
+</div>
+</header>
+
+<section class="figs" aria-label="Key figures">
+<div><b id="f1"></b><span>serial numbers documented</span></div>
+<div><b id="f2"></b><span>median weight</span></div>
+<div><b id="f3"></b><span>weight range</span></div>
+<div><b id="f4"></b><span>under 9 lb</span></div>
+<div><b id="f5"></b><span>build dates, decoded</span></div>
+</section>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2 class="sec">Built over about 15 weeks, mostly in July and August</h2>
+<p class="sub">Build date decoded from the serial: digits 2–4 are the day of the year. Tentative until Gibson confirms; gaps in the numbers say nothing about how many were made.</p>
+<div class="fig" id="dbox"><svg id="dfig" role="img" aria-label="Timeline of decoded build dates from June to September 2026"></svg></div>
+</div>
+<div>
+<h2 class="sec">Where they turned up</h2>
+<p class="sub">Country of the dealer where each serial was first seen.</p>
+<div class="bars" id="cb"></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2 class="sec">The ledger</h2>
+<p class="sub">Every documented serial. Status is the last observed listing status, not proof of a sale. Top figure is rated from photos where available.</p>
+<div class="tools">
+<label for="q" style="position:absolute;left:-9999px">Search</label>
+<input id="q" placeholder="Search serial, dealer or country">
+<label for="cty" style="position:absolute;left:-9999px">Country</label>
+<select id="cty"><option value="">All countries</option></select>
+<span class="count" id="cnt"></span>
+</div>
+<div class="scroll"><table class="stack" id="tb">
+<thead><tr><th data-k="s" aria-sort="none">Serial</th><th data-k="c" aria-sort="none">Country</th><th data-k="d" aria-sort="none">Dealer</th><th data-k="w" aria-sort="none" style="text-align:right">Weight</th><th data-k="b" aria-sort="none">Built</th><th data-k="st" aria-sort="none">Status</th><th data-k="t" aria-sort="none">Top</th></tr></thead>
+<tbody></tbody>
+</table></div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap notes">
+<div>
+<h3>Supply signals, 28 Nov 2026</h3>
+<ul>
+<li>Gibson.com lists the model as sold out at $3,199.</li>
+<li>Sweetwater is taking preorders, estimated arrival March 2027.</li>
+<li>A Reverb seller lists a preorder shipping about 27 Feb 2027.</li>
+<li>Thomann quotes 6–8 weeks.</li>
+<li>Australia’s distributor expects stock in late December 2026.</li>
+</ul>
+<p class="sub" style="margin-top:8px">None of this is a Gibson statement on production numbers. We’ve asked Gibson.</p>
+</div>
+<div>
+<h3>How this is built</h3>
+<ul>
+<li>Serials come from dealer listings, owners and the registry’s own checks, rechecked weekly.</li>
+<li>Weights are kept exactly as published; kilograms and grams are converted (1 kg = 2.2046 lb).</li>
+<li>“Sold out” and “removed” don’t prove a particular guitar sold. Asking prices aren’t sale prices.</li>
+<li>Top ratings describe the wood (stripe width, regularity). They don’t grade it.</li>
+</ul>
+</div>
+<div>
+<h3>Own one? Add it</h3>
+<p>Owners can add their scale weight, photos and purchase details. Serial numbers, contact details and prices stay private unless you choose to share them.</p>
+<span class="cta">Owner submission form: coming soon</span>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p><b>The Pearly Gates USA Registry</b> is an independent, noncommercial project. It is not affiliated with, endorsed by or connected to Gibson Brands or Billy F. Gibbons. “Pearly Gates,” Gibson and Les Paul are trademarks of their respective owners.</p>
+<p>Corrections, removals and questions: philgajewski1@gmail.com</p>
+<p>Data as of 28 November 2026.</p>
+</div></footer>
+
+<script>
+{
+const D=[{"id":"PG-0001","s":"222360044","d":"Guitar Center","c":"USA","w":8.4625,"r":"8 lb 7.4 oz (owner scale)","b":"2026-08-11","st":"Owner documented","t":"Broad, irregular","v":"Owner documented"},{"id":"PG-0002","s":"220460295","d":"Guitar Center","c":"USA","w":8.66,"r":"8.66 lb","b":"2026-07-23","st":"Not rechecked","t":"","v":"Candidate"},{"id":"PG-0003","s":"220260146","d":"Brian's Guitars","c":"USA","w":8.86,"r":"8.86 lbs","b":"2026-07-21","st":"Sold out","t":"","v":"Source verified"},{"id":"PG-0004","s":"221660128","d":"Motor City Guitar","c":"USA","w":8.9,"r":"8.90 lb","b":"2026-08-04","st":"Unknown","t":"","v":"Candidate"},{"id":"PG-0005","s":"220960025","d":"Andertons UK","c":"UK","w":8.9,"r":"8.90 lb","b":"2026-07-28","st":"No longer listed","t":"","v":"Candidate"},{"id":"PG-0006","s":"221660124","d":"Guitar Center","c":"USA","w":8.91,"r":"8.91 lb","b":"2026-08-04","st":"Not rechecked","t":"","v":"Candidate"},{"id":"PG-0007","s":"215360073","d":"Wildwood Guitars","c":"USA","w":8.97,"r":"8.97 lbs","b":"2026-06-02","st":"Sold out","t":"","v":"Source verified"},{"id":"PG-0008","s":"220260047","d":"Willcutt Guitars","c":"USA","w":9.0,"r":"9.00 lbs","b":"2026-07-21","st":"Sold","t":"","v":"Source verified"},{"id":"PG-0009","s":"222660147","d":"Andertons UK","c":"UK","w":9.1,"r":"9.10 lb","b":"2026-08-14","st":"No longer listed","t":"","v":"Candidate"},{"id":"PG-0010","s":"220460343","d":"Andertons UK","c":"UK","w":9.2,"r":"9.2 lbs","b":"2026-07-23","st":"For sale","t":"","v":"Source verified"},{"id":"PG-0011","s":"220960028","d":"Andertons UK","c":"UK","w":9.3,"r":"9.30 lb","b":"2026-07-28","st":"No longer listed","t":"","v":"Candidate"},{"id":"PG-0012","s":"217260088","d":"Eddie's Guitars","c":"USA","w":9.375,"r":"9 lbs 6 oz (x3); 'Actual Weight 9.6'","b":"2026-06-21","st":"Sold out","t":"","v":"Source verified"},{"id":"PG-0013","s":"220460110","d":"Huber Breese Music","c":"USA","w":9.4,"r":"9.40 lb","b":"2026-07-23","st":"Reported sold out","t":"","v":"Candidate"},{"id":"PG-0014","s":"215560242","d":"Willcutt Guitars","c":"USA","w":9.46,"r":"9.46 lbs","b":"2026-06-04","st":"Sold","t":"","v":"Source verified"},{"id":"PG-0015","s":"220960047","d":"Bizarre Guitar","c":"USA","w":9.6,"r":"9.6 lbs","b":"2026-07-28","st":"Sold","t":"","v":"Source verified"},{"id":"PG-0016","s":"223260028","d":"Music Villa","c":"USA","w":9.6875,"r":"9 lbs 11.0 oz","b":"2026-08-20","st":"Listing removed","t":"","v":"Source verified"},{"id":"PG-0017","s":"221660142","d":"Parkway Music","c":"USA","w":9.8,"r":"9.80 lb","b":"2026-08-04","st":"Not rechecked","t":"","v":"Candidate"},{"id":"PG-0018","s":"220260190","d":"Kurosawa Music Ikebukuro","c":"Japan","w":9.98694,"r":"4.53 kg","b":"2026-07-21","st":"For sale","t":"Tight, uniform","v":"Source verified"},{"id":"PG-0019","s":"223860059","d":"Miami Guitars","c":"USA","w":10.01875,"r":"10 lbs 0.3 oz","b":"2026-08-26","st":"Listing removed","t":"","v":"Source verified"},{"id":"PG-0020","s":"220460338","d":"Guitar Center","c":"USA","w":8.9,"r":"8.90 lb","b":"2026-07-23","st":"Not rechecked","t":"","v":"Candidate"},{"id":"PG-0021","s":"219460120","d":"Chicago Music Exchange","c":"USA","w":8.75,"r":"8 lbs 12 oz","b":"2026-07-13","st":"For sale","t":"","v":"Source verified"},{"id":"PG-0022","s":"219660246","d":"Sweetwater","c":"USA","w":null,"r":"","b":"2026-07-15","st":"Sold out","t":"","v":"Candidate"},{"id":"PG-0023","s":"217960034","d":"Sweetwater","c":"USA","w":null,"r":"","b":"2026-06-28","st":"No longer listed","t":"","v":"Candidate"},{"id":"PG-0024","s":"226060030","d":"The Music Zoo","c":"USA","w":8.8125,"r":"8 lbs, 13 oz","b":"2026-09-17","st":"Unclear","t":"","v":"Source verified"},{"id":"PG-0025","s":"222560033","d":"Andertons UK","c":"UK","w":8.9,"r":"8.9 lbs","b":"2026-08-13","st":"For sale","t":"","v":"Source verified"},{"id":"PG-0026","s":"221660112","d":"Guitar-Place","c":"Germany","w":9.13155,"r":"4142 g","b":"2026-08-04","st":"For sale","t":"","v":"Source verified"},{"id":"PG-0027","s":"217960031","d":"Guitar-Place","c":"Germany","w":9.24178,"r":"4192 g","b":"2026-06-28","st":"For sale","t":"","v":"Source verified"},{"id":"PG-0028","s":"217660008","d":"Fuller's Guitar","c":"USA","w":9.75,"r":"9 lbs 12 oz","b":"2026-06-25","st":"For sale","t":"","v":"Source verified"},{"id":"PG-0029","s":"220960005","d":"Fuller's Guitar","c":"USA","w":8.8125,"r":"8 lbs 13 oz","b":"2026-07-28","st":"Sold out","t":"","v":"Source verified"},{"id":"PG-0030","s":"221260325","d":"Japanese dealer (Digimart)","c":"Japan","w":9.41374,"r":"4.27 kg","b":"2026-07-31","st":"For sale","t":"Medium, uniform","v":"Source verified"},{"id":"PG-0031","s":"222960019","d":"Japanese dealer (Digimart)","c":"Japan","w":9.85466,"r":"4.47 kg","b":"2026-08-17","st":"For sale","t":"Tight, uniform","v":"Source verified"},{"id":"PG-0032","s":"220460256","d":"Ishibashi Shinsaibashi","c":"Japan","w":10.27354,"r":"4.66 kg","b":"2026-07-23","st":"For sale","t":"Medium, uniform","v":"Source verified"},{"id":"PG-0033","s":"221860070","d":"Japanese dealer (Digimart)","c":"Japan","w":null,"r":"","b":"2026-08-06","st":"For sale","t":"Medium, uniform","v":"Source verified"},{"id":"PG-0034","s":"221960196","d":"Japanese dealer (Digimart)","c":"Japan","w":null,"r":"","b":"2026-08-07","st":"For sale","t":"Medium, uniform","v":"Source verified"},{"id":"PG-0035","s":"220460297","d":"Ishibashi Ochanomizu","c":"Japan","w":9.03895,"r":"4.1 kg","b":"2026-07-23","st":"For sale","t":"Medium, uniform","v":"Source verified"},{"id":"PG-0036","s":"220460132","d":"Ishibashi Umeda","c":"Japan","w":8.70826,"r":"3.95 kg","b":"2026-07-23","st":"For sale","t":"Broad, uniform","v":"Source verified"},{"id":"PG-0037","s":"220360310","d":"Ishibashi Shibuya","c":"Japan","w":8.95077,"r":"4.06 kg","b":"2026-07-22","st":"For sale","t":"Medium, uniform","v":"Source verified"},{"id":"PG-0038","s":"223260001","d":"Japanese dealer (Digimart)","c":"Japan","w":null,"r":"","b":"2026-08-20","st":"For sale","t":"Tight, uniform","v":"Source verified"},{"id":"PG-0039","s":"222960016","d":"Japanese dealer (Digimart)","c":"Japan","w":8.73031,"r":"3.96 kg","b":"2026-08-17","st":"For sale","t":"Tight, uniform","v":"Source verified"},{"id":"PG-0040","s":"223760281","d":"Japanese dealer (Digimart)","c":"Japan","w":9.30351,"r":"4.22 kg","b":"2026-08-25","st":"For sale","t":"Tight, uniform","v":"Source verified"},{"id":"PG-0041","s":"220360196","d":"Japanese dealer (Digimart)","c":"Japan","w":9.17123,"r":"4.16 kg","b":"2026-07-22","st":"For sale","t":"Medium, uniform","v":"Source verified"}];
+const CC={USA:"#f0b43c",Japan:"#e8604a",UK:"#7fc6d9",Germany:"#b9d98a"};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const W=D.filter(d=>d.w!=null).map(d=>d.w).sort((a,b)=>a-b);
+const med=W.length%2?W[(W.length-1)/2]:(W[W.length/2-1]+W[W.length/2])/2;
+const lbOz=w=>{let lb=Math.floor(w),oz=Math.round((w-lb)*160)/10;if(oz>=16){lb++;oz=0}return lb+" lb "+oz+" oz"};
+const mon=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fd=s=>{const [y,m,d]=s.split("-");return mon[+m-1]+" "+(+d)};
+const bd=D.map(d=>d.b).sort();
+document.getElementById("f1").textContent=D.length;
+document.getElementById("f2").textContent=med.toFixed(2)+" lb";
+document.getElementById("f3").textContent=W[0].toFixed(2)+"–"+W[W.length-1].toFixed(2);
+document.getElementById("f4").textContent=W.filter(w=>w<9).length+" of "+W.length;
+document.getElementById("f5").textContent=fd(bd[0])+"–"+fd(bd[bd.length-1]);
+const cn={};D.forEach(d=>cn[d.c]=(cn[d.c]||0)+1);
+const cs=Object.entries(cn).sort((a,b)=>b[1]-a[1]);
+document.getElementById("leg").innerHTML=cs.map(([c])=>`<span><i style="background:${CC[c]||"#ccc"}"></i>${esc(c)}</span>`).join("")+`<span><i style="background:transparent;border:2px solid #fff"></i>Owner-measured</span>`;
+document.getElementById("cb").innerHTML=cs.map(([c,n])=>`<div><span>${esc(c)}</span><s style="width:${n/cs[0][1]*100}%"></s><em>${n}</em></div>`).join("");
+const sel=document.getElementById("cty");sel.innerHTML+=cs.map(([c])=>`<option>${esc(c)}</option>`).join("");
+let hi=null;
+const ws=document.getElementById("wfig");
+const drawW=()=>{const w=ws.clientWidth,h=ws.clientHeight,m={l:16,r:16,t:30,b:34};const x0=8.4,x1=10.35;const X=v=>m.l+(v-x0)/(x1-x0)*(w-m.l-m.r);
+const pts=D.filter(d=>d.w!=null).sort((a,b)=>a.w-b.w);const r=w<520?5:7;const placed=[];let out="";
+const ticks=w<520?[8.5,9,9.5,10]:[8.5,8.75,9,9.25,9.5,9.75,10,10.25];
+ticks.forEach(t=>{out+=`<line x1="${X(t)}" x2="${X(t)}" y1="${m.t}" y2="${h-m.b}" stroke="rgba(255,240,220,.18)"/><text x="${X(t)}" y="${h-m.b+20}" text-anchor="middle">${t} lb</text>`});
+out+=`<line x1="${X(med)}" x2="${X(med)}" y1="${m.t-8}" y2="${h-m.b}" stroke="#fff" stroke-dasharray="4 4"/><text x="${X(med)+6}" y="${m.t-12}">median ${med.toFixed(2)} lb</text>`;
+const base=h-m.b-r-4;
+pts.forEach(d=>{const cx=X(d.w);let cy=base;while(placed.some(p=>Math.abs(p.x-cx)<2*r+1&&Math.abs(p.y-cy)<2*r+1))cy-=2*r+1;placed.push({x:cx,y:cy});
+const own=d.v==="Owner documented";const on=hi===d.s;
+out+=`<circle cx="${cx}" cy="${cy}" r="${on?r+4:r}" fill="${CC[d.c]||"#ccc"}" stroke="${own||on?"#fff":"rgba(0,0,0,.35)"}" stroke-width="${own||on?2.5:1}"><title>${esc(d.s)} · ${esc(d.r||d.w)} · ${esc(d.c)}</title></circle>`;
+if(on)out+=`<text x="${Math.min(Math.max(cx,60),w-60)}" y="${cy-r-10}" text-anchor="middle" font-weight="600">${esc(d.s)}</text>`;});
+ws.innerHTML=out;};
+const ro1=new ResizeObserver(drawW);ro1.observe(ws);
+const dsv=document.getElementById("dfig");
+const drawD=()=>{const w=dsv.clientWidth,h=dsv.clientHeight,m={l:10,r:10,t:10,b:30};const s=new Date("2026-06-01"),e=new Date("2026-09-30");const X=t=>m.l+(t-s)/(e-s)*(w-m.l-m.r);const r=w<520?4:5.5;let out="";
+["2026-06-01","2026-07-01","2026-08-01","2026-09-01"].forEach(t=>{const x=X(new Date(t));out+=`<line x1="${x}" x2="${x}" y1="${m.t}" y2="${h-m.b}" stroke="var(--rule)"/><text x="${x+4}" y="${h-m.b+20}">${fd(t)}</text>`});
+const cnt={};D.slice().sort((a,b)=>a.b<b.b?-1:1).forEach(d=>{const k=d.b;cnt[k]=(cnt[k]||0)+1;const cx=X(new Date(k));const cy=h-m.b-r-2-(cnt[k]-1)*(2*r+1);out+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${CC[d.c]||"#ccc"}" stroke="var(--bg)" stroke-width="1"><title>${esc(d.s)} · built ${esc(fd(k))}</title></circle>`});
+dsv.innerHTML=out;};
+const ro2=new ResizeObserver(drawD);ro2.observe(dsv);
+let sk="w",sd=1;
+const tb=document.querySelector("#tb tbody");
+const pill=s=>{const c=/sale/i.test(s)?"sale":/^sold$|sold out/i.test(s)?"sold":"";return `<span class="pill ${c}">${esc(s)}</span>`};
+const render=()=>{const q=document.getElementById("q").value.trim().toLowerCase();const c=sel.value;
+let rows=D.filter(d=>(!c||d.c===c)&&(!q||[d.s,d.d,d.c,d.st].join(" ").toLowerCase().includes(q)));
+rows.sort((a,b)=>{let x=a[sk],y=b[sk];if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*sd});
+tb.innerHTML=rows.map(d=>`<tr class="${d.s===hi?"me":""}" id="r${esc(d.s)}"><td class="s" data-l="Serial">${esc(d.s)}</td><td data-l="Country">${esc(d.c)}</td><td data-l="Dealer">${esc(d.d)}</td><td class="n" data-l="Weight">${d.w!=null?esc(d.w.toFixed(2))+" lb<span class=raw>"+esc(d.r)+"</span>":"—"}</td><td data-l="Built">${esc(fd(d.b))}</td><td data-l="Status">${pill(d.st)}</td><td data-l="Top">${esc(d.t||"—")}</td></tr>`).join("");
+document.getElementById("cnt").textContent=rows.length+" of "+D.length+" shown";};
+document.querySelectorAll("#tb th").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.k;sd=sk===k?-sd:1;sk=k;render()}));
+document.getElementById("q").addEventListener("input",render);sel.addEventListener("change",render);
+document.getElementById("cf").addEventListener("submit",e=>{e.preventDefault();const v=document.getElementById("sn").value.replace(/\D/g,"");const res=document.getElementById("res");
+if(v.length!==9){res.innerHTML=`<div class="miss">USA Pearly Gates serials have 9 digits, e.g. 220460132.</div>`;return}
+const d=D.find(x=>x.s===v);
+if(d){hi=d.s;res.innerHTML=`<div class="hit"><b>Yes. ${esc(d.s)} is in the registry.</b><br>${esc(d.c)} · ${esc(d.d)} · ${d.w!=null?esc(lbOz(d.w)):"weight not recorded"} · built about ${esc(fd(d.b))}, 2026 (decoded).<br>Own it? Add your scale weight and photos when the owner form opens.</div>`;}
+else{hi=null;const day=+v.slice(1,4);const yr=v[0]+v[4];const dt=new Date(2026,0,day);res.innerHTML=`<div class="miss"><b>${esc(v)} isn’t registered yet.</b><br>${yr==="26"&&day>0&&day<367?"It decodes to a build date around "+esc(mon[dt.getMonth()]+" "+dt.getDate())+", 2026. ":""}You can add it when the owner form opens.</div>`;}
+drawW();render();if(hi){const r=document.getElementById("r"+hi);}});
+render();
+}
+</script>
+</body>
+</html>
