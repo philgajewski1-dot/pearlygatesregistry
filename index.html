@@ -86,6 +86,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.stack td:empty{display:none}td.n{text-align:right}}
 @media(prefers-reduced-motion:no-preference){#wfig circle{transition:r .2s}}
+@media(min-width:601px){.scroll{max-height:72vh;overflow:auto;border-bottom:2px solid var(--ink)}th{position:sticky;top:0;background:var(--bg);z-index:1}}
 </style>
 </head>
 <body>
@@ -138,22 +139,6 @@ footer p{margin:0 0 8px;max-width:80ch}
 </div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
-<h2 class="sec">The ledger</h2>
-<p class="sub">Every documented serial. Status is the last observed listing status, not proof of a sale. Top figure is rated from photos where available.</p>
-<div class="tools">
-<label for="q" style="position:absolute;left:-9999px">Search</label>
-<input id="q" placeholder="Search serial, dealer or country">
-<label for="cty" style="position:absolute;left:-9999px">Country</label>
-<select id="cty"><option value="">All countries</option></select>
-<span class="count" id="cnt"></span>
-</div>
-<div class="scroll"><table class="stack" id="tb">
-<thead><tr><th data-k="s" aria-sort="none">Serial</th><th data-k="c" aria-sort="none">Country</th><th data-k="d" aria-sort="none">Dealer</th><th data-k="w" aria-sort="none" style="text-align:right">Weight</th><th data-k="b" aria-sort="none">Built</th><th data-k="st" aria-sort="none">Status</th><th data-k="t" aria-sort="none">Top</th></tr></thead>
-<tbody></tbody>
-</table></div>
-</div></section>
-
 <section class="band" style="background:var(--panel)"><div class="wrap notes">
 <div>
 <h3>Supply signals, 28 Nov 2026</h3>
@@ -167,7 +152,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 <p class="sub" style="margin-top:8px">None of this is a Gibson statement on production numbers. We’ve asked Gibson.</p>
 </div>
 <div>
-<h3>How this is built</h3>
+<h3>How this Registry is built</h3>
 <ul>
 <li>Serials come from dealer listings, owners and the registry’s own checks, rechecked weekly.</li>
 <li>Weights are kept exactly as published; kilograms and grams are converted (1 kg = 2.2046 lb).</li>
@@ -180,6 +165,22 @@ footer p{margin:0 0 8px;max-width:80ch}
 <p>Owners can add their scale weight, a description of the top and where it came from. Your email and anything you paid stay private, and you choose whether your name appears.</p>
 <a class="cta" href="https://airtable.com/appgfOeVhkWVUgnOw/pag3A16Wz7svoqx9X/form" target="_blank" rel="noopener">Register your guitar &rarr;</a>
 </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2 class="sec">The ledger</h2>
+<p class="sub">Every documented serial. Status is the last observed listing status, not proof of a sale. Top figure is rated from photos where available.</p>
+<div class="tools">
+<label for="q" style="position:absolute;left:-9999px">Search</label>
+<input id="q" placeholder="Search serial, dealer or country">
+<label for="cty" style="position:absolute;left:-9999px">Country</label>
+<select id="cty"><option value="">All countries</option></select>
+<span class="count" id="cnt"></span>
+</div>
+<div class="scroll"><table class="stack" id="tb">
+<thead><tr><th data-k="s" aria-sort="none">Serial</th><th data-k="c" aria-sort="none">Country</th><th data-k="d" aria-sort="none">Dealer</th><th data-k="w" aria-sort="none" style="text-align:right">Weight</th><th data-k="b" aria-sort="none">Built</th><th data-k="st" aria-sort="none">Status</th><th data-k="t" aria-sort="none">Top</th></tr></thead>
+<tbody></tbody>
+</table></div>
 </div></section>
 
 <footer class="band"><div class="wrap">
